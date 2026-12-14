@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt in rezervacije – Pizzeria Bumerang</title>
+  <meta name="description" content="Naslov, telefon in delovni čas Pizzerije Bumerang v Dravogradu. Rezervacija mize in naročilo za prevzem ali dostavo.">
+  <meta name="theme-color" content="#f4efe5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&amp;family=Schibsted+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="preskoci" href="#vsebina">Preskoči na vsebino</a>
+
+  <div class="trak">
+    <div class="ovoj">
+      <span class="stanje" data-stanje>Robindvor 103, Dravograd</span>
+      <span class="desno">Naročila in rezervacije: <a href="tel:+38651642902">051 642 902</a></span>
+    </div>
+  </div>
+
+  <header class="glava">
+    <div class="ovoj">
+      <a class="znak" href="index.html" aria-label="Pizzeria Bumerang – domov">Bumerang<sup>N° 103</sup></a>
+      <nav aria-label="Glavna navigacija">
+        <ul>
+          <li><a href="meni.html">Jedilni list <span class="stevec" data-stevec data-prazno="true">0</span></a></li>
+          <li><a href="kontakt.html" aria-current="page">Kontakt</a></li>
+          <li><a class="rez" href="kontakt.html#obrazec" data-vrsta-povezava="rezervacija">Rezerviraj →</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="vsebina">
+    <header class="glava-strani">
+      <div class="ovoj mreza">
+        <h1>Pridi, pokliči <em>ali piši.</em></h1>
+        <p class="glava-strani-desno">Za hitro naročilo je najhitrejši telefon. Za rezervacijo mize ali večjo skupino nam piši prek obrazca.</p>
+      </div>
+    </header>
+
+    <div class="ovoj mreza kontakt">
+      <div class="kontakt-podatki">
+        <div class="kontakt-blok">
+          <p class="velik"><a href="tel:+38651642902">051 642 902</a></p>
+          <p>Naročila za prevzem in dostavo ter rezervacije.</p>
+        </div>
+        <div class="kontakt-blok">
+          <p class="velik">Robindvor 103,<br>2370 Dravograd</p>
+          <p><a class="akcija" href="https://www.google.com/maps/search/?api=1&amp;query=Robindvor+103%2C+2370+Dravograd" target="_blank" rel="noopener">Navodila za pot</a></p>
+        </div>
+        <div class="kontakt-blok">
+          <table class="urnik" data-urnik>
+            <caption>Delovni čas</caption>
+            <tr data-dan="1"><th scope="row">Ponedeljek</th><td>9.00–21.00</td></tr>
+            <tr data-dan="2"><th scope="row">Torek</th><td>9.00–21.00</td></tr>
+            <tr data-dan="3"><th scope="row">Sreda</th><td>9.00–21.00</td></tr>
+            <tr data-dan="4"><th scope="row">Četrtek</th><td>9.00–21.00</td></tr>
+            <tr data-dan="5"><th scope="row">Petek</th><td>9.00–22.00</td></tr>
+            <tr data-dan="6"><th scope="row">Sobota</th><td>12.00–22.00</td></tr>
+            <tr data-dan="0"><th scope="row">Nedelja</th><td>zaprto</td></tr>
+          </table>
+        </div>
+        <iframe class="zemljevid" title="Zemljevid: Robindvor 103, Dravograd" loading="lazy"
+          src="https://maps.google.com/maps?q=Robindvor%20103%2C%202370%20Dravograd&amp;z=15&amp;output=embed"></iframe>
+      </div>
+
+      <form class="obrazec" id="obrazec" data-obrazec novalidate>
+        <h2>Rezervacija <em>ali naročilo</em></h2>
+
+        <p class="izbira-naslov" id="vrsta-n">Kaj želiš?</p>
+        <div class="zavihki" role="radiogroup" aria-labelledby="vrsta-n">
+          <label><input type="radio" name="vrsta" value="rezervacija" checked> Rezervacija</label>
+          <label><input type="radio" name="vrsta" value="narocilo"> Naročilo</label>
+          <label><input type="radio" name="vrsta" value="vprasanje"> Vprašanje</label>
+        </div>
+
+        <div class="polja">
+          <div class="polje"><label for="ime">Ime in priimek</label><input id="ime" name="ime" type="text" autocomplete="name" required></div>
+          <div class="polje"><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" required></div>
+        </div>
+
+        <div class="polja polja--tri" data-za="rezervacija">
+          <div class="polje"><label for="datum">Datum</label><input id="datum" name="datum" type="date"></div>
+          <div class="polje"><label for="ura">Ura</label><input id="ura" name="ura" type="time" min="09:00" max="21:30" step="900"></div>
+          <div class="polje"><label for="osebe">Število oseb</label>
+            <select id="osebe" name="osebe"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7–10</option><option>več kot 10</option></select></div>
+        </div>
+
+        <div class="polja" data-za="narocilo">
+          <div class="polje polje--cela"><label for="nacin">Način</label>
+            <select id="nacin" name="nacin"><option value="prevzem">Prevzem na Robindvoru 103</option><option value="dostava">Dostava na dom (od 1,50 €)</option></select></div>
+        </div>
+
+        <div class="polje">
+          <label for="sporocilo" data-oznaka-sporocila>Opomba</label>
+          <textarea id="sporocilo" name="sporocilo" data-sporocilo></textarea>
+        </div>
+
+        <button class="gumb" type="submit">Pošlji</button>
+        <p class="obrazec-opomba">Obrazec je del študentskega projekta in sporočil ne pošilja. Za pravo naročilo ali rezervacijo pokliči <a class="akcija" href="tel:+38651642902">051 642 902</a></p>
+        <div class="potrditev" data-potrditev role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="noga">
+    <div class="ovoj">
+      <dl class="kolofon">
+        <div><dt>Izdaja</dt><dd>Pizzeria Bumerang<br>Lucija Izak s.p.</dd></div>
+        <div><dt>Naslov</dt><dd>Robindvor 103<br>2370 Dravograd<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Robindvor+103%2C+2370+Dravograd" target="_blank" rel="noopener">Navodila za pot ↗</a></dd></div>
+        <div><dt>Telefon</dt><dd><a href="tel:+38651642902">051 642 902</a><br><a href="https://www.facebook.com/Bumerangpizza46/" target="_blank" rel="noopener">Facebook ↗</a></dd></div>
+        <div><dt>Odprto</dt><dd>Pon–čet 9–21<br>Pet 9–22 · Sob 12–22<br>Nedelja zaprto</dd></div>
+      </dl>
+      <p class="opomba" style="color:rgba(244,239,229,.55);margin-top:2.5rem;max-width:44rem">Študentski projekt pri predmetu KIDS, FERI UM. Fotografije: Unsplash (S. Khatkhate, J. M. Núñez Méndez, C. Firth, E. Powers, A. D’Silva, N. Holm).</p>
+      <p class="noga-ime" aria-hidden="true">Bumerang<span>.</span></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
