@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizzeria Bumerang – Robindvor 103, Dravograd</title>
+  <meta name="description" content="Pizzeria Bumerang na Robindvoru v Dravogradu: petnajst pizz v treh velikostih, špageti in jedi z žara. Prevzem, dostava in rezervacije.">
+  <meta name="theme-color" content="#f4efe5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&amp;family=Schibsted+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="preskoci" href="#vsebina">Preskoči na vsebino</a>
+
+  <div class="trak">
+    <div class="ovoj">
+      <span class="stanje" data-stanje>Robindvor 103, Dravograd</span>
+      <span class="desno">Naročila in rezervacije: <a href="tel:+38651642902">051 642 902</a></span>
+    </div>
+  </div>
+
+  <header class="glava">
+    <div class="ovoj">
+      <a class="znak" href="index.html" aria-label="Pizzeria Bumerang – domov">Bumerang<sup>N° 103</sup></a>
+      <nav aria-label="Glavna navigacija">
+        <ul>
+          <li><a href="meni.html">Jedilni list <span class="stevec" data-stevec data-prazno="true">0</span></a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a class="rez" href="kontakt.html#obrazec" data-vrsta-povezava="rezervacija">Rezerviraj →</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="vsebina">
+    <section class="naslovnica" aria-labelledby="naslov">
+      <div class="ovoj">
+        <h1 id="naslov"><span class="v v1"><span>Kdor pride enkrat,</span></span><span class="v v2"><span><em>se vrne.</em></span></span></h1>
+      </div>
+      <div class="naslovnica-spodaj">
+        <div class="naslovnica-stolpec">
+          <p class="uvod">Pizzeria na Robindvoru v Dravogradu. Petnajst pizz v treh velikostih, špageti in jedi z žara – za mizo, za s sabo ali na dom.</p>
+          <div>
+            <a class="tel" href="tel:+38651642902">051 642 902</a>
+            <p class="majhno" data-stanje-kratko>Pon–čet 9–21, pet 9–22, sob 12–22</p>
+          </div>
+          <nav aria-label="Hitre povezave">
+            <a class="akcija akcija--rdeca" href="meni.html">Odpri jedilni list</a>
+            <a class="akcija" href="kontakt.html#obrazec" data-vrsta-povezava="rezervacija">Rezerviraj mizo</a>
+          </nav>
+        </div>
+        <figure class="foto naslovnica-slika">
+          <div class="okvir"><img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&amp;fit=crop&amp;q=72&amp;w=1200" srcset="https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&amp;fit=crop&amp;q=72&amp;w=800 800w, https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&amp;fit=crop&amp;q=72&amp;w=1200 1200w, https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&amp;fit=crop&amp;q=72&amp;w=1800 1800w" sizes="(max-width: 760px) 100vw, 66vw" alt="Pizza s paradižnikovo omako, sirom in baziliko, fotografirana od blizu" fetchpriority="high"></div>
+          <figcaption><b>Fig. 1</b>Paradižnik, sir in nekaj zelenega. Začetek vsake dobre pizze.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="uvodnik" aria-label="O pizzeriji">
+      <div class="ovoj mreza">
+        <figure class="foto pokazi">
+          <div class="okvir"><img src="https://images.unsplash.com/photo-1532460734809-e7f8475ca917?auto=format&amp;fit=crop&amp;q=72&amp;w=900" srcset="https://images.unsplash.com/photo-1532460734809-e7f8475ca917?auto=format&amp;fit=crop&amp;q=72&amp;w=600 600w, https://images.unsplash.com/photo-1532460734809-e7f8475ca917?auto=format&amp;fit=crop&amp;q=72&amp;w=900 900w, https://images.unsplash.com/photo-1532460734809-e7f8475ca917?auto=format&amp;fit=crop&amp;q=72&amp;w=1200 1200w" sizes="(max-width: 760px) 66vw, 25vw" alt="Roke gnetejo testo na pomokani mizi" loading="lazy" decoding="async"></div>
+          <figcaption><b>Fig. 2</b>Vse se začne pri testu.</figcaption>
+        </figure>
+        <div class="uvodnik-besedilo pokazi">
+          <p class="uvodnik-lede"><span class="kapitalke">Bumerang se vrne</span> tja, od koder je bil vržen. Pizzeria z istim imenom na Robindvoru računa na nekaj podobnega: da se <em>po prvi pizzi vrneš še po drugo.</em></p>
+          <div class="stolpci">
+            <p>Pizzerijo vodi Lucija Izak. Na jedilnem listu ni presenečenj samo zaradi presenečenj: Klasik s šunko in gobami, Kraška s pršutom, Mehiška z nacho sirom in fižolom, Pohorska s slanino in kislo smetano. Vsaka je v treh velikostih – mala za enega, srednja za lačnega in velika za celo mizo.</p>
+            <p>Kdor ni za pizzo, dobi čevapčiče, burger ali kebab krožnik z žara, za zraven pa polovičko špagetov. Jesti se da za mizo, tudi zunaj, ali pa hrano odneseš domov. Naročiš lahko po telefonu, dostava stane od 1,50 € naprej.</p>
+          </div>
+          <p class="podpis">Odprto od ponedeljka do sobote.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="zid-razdelek" aria-labelledby="zid-naslov">
+      <div class="ovoj mreza">
+        <div class="zid-levo">
+          <h2 id="zid-naslov">Petnajst pizz, <em>tri velikosti.</em></h2>
+          <div class="zid-opis" aria-live="polite">
+            <div class="zid-opis-vsebina" data-zid-opis>
+              <h3>Bumerang</h3>
+              <p>pelati, šunka, sir, slanina, suha salama, goveje mleto meso, paprika, olive, artičoke, sladki feferoni, gobe, skuta · alergeni 1,6</p>
+              <div class="cene"><span><small>Mala</small>9,50&nbsp;€</span><span><small>Srednja</small>11,50&nbsp;€</span><span><small>Velika</small>22,00&nbsp;€</span></div>
+            </div>
+            <a class="akcija" href="meni.html#pizze">Naroči na jedilnem listu</a>
+          </div>
+        </div>
+        <ul class="zid" aria-label="Vse pizze – izberi za opis"><li><button type="button" aria-pressed="false" data-pica data-ime="Klasik" data-sestavine="pelati, šunka, sir, gobe" data-alergeni="1,6" data-cene="8,00 €|9,50 €|18,00 €">Klasik</button></li><li><button type="button" aria-pressed="false" data-pica data-ime="Margerita" data-sestavine="pelati, sir, gobe" data-alergeni="1,6" data-cene="7,50 €|8,50 €|17,00 €">Margerita</button></li><li><button type="button" aria-pressed="false" data-pica data-ime="Vražja" data-sestavine="pelati, šunka, sir, slanina, tabasco, feferoni, gobe" data-alergeni="1,6" data-cene="9,00 €|10,50 €|19,40 €">Vražja</button></li><li><button type="button" aria-pressed="false" data-pica data-ime="Kmečka" data-sestavine="pelati, sir, suha salama, paprika, česen, skuta" data-alergeni="1,6" data-cene="9,00 €|10,50 €|19,00 €">Kmečka</button></li><li><button type="button" aria-pressed="false" data-pica data-ime="Vegetarijanska" data-sestavine="pelati, sir, koruza, olive, paprika, artičoke, gobe" data-alergeni="1,6" data-cene="9,00 €|10,00 €|19,00 €">Vegetarijanska</button></li><li><button type="button" aria-pressed="false" data-pica data-ime="Mesna" data-sestavine="pelati, sir, mleto goveje meso, sladki feferoni, gobe" data-alergeni="1,6,9" data-cene="9,00 €|10,50 €|19,60 €">Mesna</button></li><li><button type="button" aria-pressed="false" data-pica data-ime="Tunina" data-sestavine="pelati, sir, tuna, čebula, olive" data-alergeni="1,4,6" data-cene="9,00 €|10,00 €|19,00 €">Tunina</button></li><li><button type="button" aria-pressed="false" data-pica data-ime="Kraška" data-sestavine="pelati, sir, pršut, olive, gobe" data-alergeni="1,6" data-cene="9,50 €|10,50 €|20,00 €">Kraška</button></li><li><button type="button" aria-pressed="false" data-pica data-ime="Morska" data-sestavine="pelati, sir, morski sadeži, česen, olive" data-alergeni="1,2,4,6,10" data-cene="9,50 €|10,50 €|20,60 €">Morska</button></li><li><button type="button" aria-pressed="false" data-pica data-ime="Mocarela" data-sestavine="pelati, sir, mocarela, bovizola, kisla smetana" data-alergeni="1,6" data-cene="9,00 €|10,00 €|19,60 €">Mocarela</button></li><li><button type="button" aria-pressed="false" data-pica data-ime="Mehiška" data-sestavine="pelati, sir, slanina, pikantna salama, koruza, nacho sir, fižol, feferoni" data-alergeni="1,6,11" data-cene="9,00 €|10,50 €|20,60 €">Mehiška</button></li><li><button type="button" aria-pressed="true" data-pica data-ime="Bumerang" data-sestavine="pelati, šunka, sir, slanina, suha salama, goveje mleto meso, paprika, olive, artičoke, sladki feferoni, gobe, skuta" data-alergeni="1,6" data-cene="9,50 €|11,50 €|22,00 €">Bumerang</button></li><li><button type="button" aria-pressed="false" data-pica data-ime="Kebab pizza" data-sestavine="pelati, sir, paprika, piščančje kebab meso, omake" data-alergeni="1,5,6,7,11" data-cene="9,00 €|10,50 €|20,00 €">Kebab pizza</button></li><li><button type="button" aria-pressed="false" data-pica data-ime="Pohorska" data-sestavine="pelati, sir, slanina, koruza, čebula, kisla smetana" data-alergeni="1,6" data-cene="9,00 €|10,50 €|20,00 €">Pohorska</button></li><li><button type="button" aria-pressed="false" data-pica data-ime="Pizza Oaza" data-sestavine="pelati, sir, slanina, parmezan, kapre, rukola" data-alergeni="1,6" data-cene="9,00 €|11,00 €|20,60 €">Pizza Oaza</button></li></ul>
+        <div class="zid-noga">
+          <p>Izberi ime in izpišejo se sestavine in cene.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reportaza" aria-label="Fotografije">
+      <div class="ovoj mreza">
+        <figure class="foto velika pokazi">
+          <div class="okvir"><img src="https://images.unsplash.com/photo-1626089738010-44fd772d0d4d?auto=format&amp;fit=crop&amp;q=72&amp;w=1200" srcset="https://images.unsplash.com/photo-1626089738010-44fd772d0d4d?auto=format&amp;fit=crop&amp;q=72&amp;w=800 800w, https://images.unsplash.com/photo-1626089738010-44fd772d0d4d?auto=format&amp;fit=crop&amp;q=72&amp;w=1200 1200w, https://images.unsplash.com/photo-1626089738010-44fd772d0d4d?auto=format&amp;fit=crop&amp;q=72&amp;w=1800 1800w" sizes="(max-width: 760px) 100vw, 62vw" alt="Pizza na leseni mizi v pizzeriji, ob njej kozarci" loading="lazy" decoding="async"></div>
+          <figcaption><b>Fig. 3</b>Velika pizza: dovolj za dva ali za enega zelo lačnega.</figcaption>
+        </figure>
+        <figure class="foto mala pokazi">
+          <div class="okvir"><img src="https://images.unsplash.com/photo-1536622308015-0740925b8221?auto=format&amp;fit=crop&amp;q=72&amp;w=900" srcset="https://images.unsplash.com/photo-1536622308015-0740925b8221?auto=format&amp;fit=crop&amp;q=72&amp;w=600 600w, https://images.unsplash.com/photo-1536622308015-0740925b8221?auto=format&amp;fit=crop&amp;q=72&amp;w=900 900w, https://images.unsplash.com/photo-1536622308015-0740925b8221?auto=format&amp;fit=crop&amp;q=72&amp;w=1200 1200w" sizes="(max-width: 760px) 66vw, 22vw" alt="Pizza se peče v peči, v ozadju ogenj" loading="lazy" decoding="async"></div>
+          <figcaption><b>Fig. 4</b>Nekaj minut v peči.</figcaption>
+        </figure>
+        <p class="izjava pokazi">Dvanajst sestavin na eni pizzi. <em>Ja, res.</em></p>
+        <p class="izjava-pod pokazi">Hišna pizza Bumerang: pelati, šunka, sir, slanina, suha salama, mleto goveje meso, paprika, olive, artičoke, sladki feferoni, gobe in skuta. Velika stane 22,00&nbsp;€.</p>
+      </div>
+    </section>
+
+    <section class="zar" aria-labelledby="zar-naslov">
+      <div class="ovoj mreza">
+        <h2 id="zar-naslov" class="pokazi">Ko ni dan <em>za pizzo.</em></h2>
+        <div class="zar-oglasi pokazi">
+          <div class="oglas"><h3>Čevapčiči s prilogo <span>8,50&nbsp;€</span></h3><p>Ocvrt krompirček ali lepinja, ajvar, senf, čebula.</p></div>
+          <div class="oglas"><h3>Kebab krožnik <span>9,00&nbsp;€</span></h3><p>Piščančji kebab, krompirjevi krhlji, zelenjava, omaka.</p></div>
+          <div class="oglas"><h3>Cheeseburger meni <span>8,80&nbsp;€</span></h3><p>Pleskavica, sir, zelenjava, omaka, ocvrt krompirček.</p></div>
+          <div class="oglas"><h3>Pohanček meni <span>9,20&nbsp;€</span></h3><p>Lepinja s piščancem in zelenjavo, krompirček.</p></div>
+          <div class="oglas"><h3>Perutničke s prilogo <span>12,00&nbsp;€</span></h3><p>900 gramov, krompirjevi krhlji, omaka.</p></div>
+          <div class="oglas"><h3>Piščančji cordon bleu <span>10,00&nbsp;€</span></h3><p>S prilogo.</p></div>
+          <div class="oglas"><h3>Vegiburger meni <span>7,00&nbsp;€</span></h3><p>Lepinja, sir, zelenjava, omaka, krompirček.</p></div>
+          <div class="oglas"><h3>Piščančji medaljončki <span>8,00&nbsp;€</span></h3><p>Ocvrt krompirček, omaka.</p></div>
+          <div class="oglas"><h3>Hamburger <span>6,50&nbsp;€</span></h3><p>Lepinja, pleskavica, zelenjava, omaka.</p></div>
+        </div>
+        <div class="zar-noga">
+          <span>Vse jedi z žara tudi za s sabo. Embalaža od 0,60 €.</span>
+          <a class="akcija" href="meni.html#zar">Celotna ponudba z žara</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="obisk" aria-labelledby="obisk-naslov">
+      <div class="ovoj mreza">
+        <h2 id="obisk-naslov">Robindvor <em>103</em></h2>
+        <div class="obisk-kontakt pokazi">
+          <a class="tel" href="tel:+38651642902">051 642 902</a>
+          <p>2370 Dravograd. Mize so tudi zunaj. Naročila za prevzem in dostavo sprejemamo po telefonu.</p>
+          <nav aria-label="Obisk">
+            <a class="akcija akcija--rdeca" href="kontakt.html#obrazec" data-vrsta-povezava="rezervacija">Rezerviraj mizo</a>
+            <a class="akcija" href="https://www.google.com/maps/search/?api=1&amp;query=Robindvor+103%2C+2370+Dravograd" target="_blank" rel="noopener">Navodila za pot</a>
+          </nav>
+        </div>
+        <div class="obisk-urnik pokazi">
+          <table class="urnik" data-urnik>
+            <caption>Delovni čas</caption>
+            <tr data-dan="1"><th scope="row">Ponedeljek</th><td>9.00–21.00</td></tr>
+            <tr data-dan="2"><th scope="row">Torek</th><td>9.00–21.00</td></tr>
+            <tr data-dan="3"><th scope="row">Sreda</th><td>9.00–21.00</td></tr>
+            <tr data-dan="4"><th scope="row">Četrtek</th><td>9.00–21.00</td></tr>
+            <tr data-dan="5"><th scope="row">Petek</th><td>9.00–22.00</td></tr>
+            <tr data-dan="6"><th scope="row">Sobota</th><td>12.00–22.00</td></tr>
+            <tr data-dan="0"><th scope="row">Nedelja</th><td>zaprto</td></tr>
+          </table>
+        </div>
+        <figure class="foto">
+          <div class="okvir"><img src="https://images.unsplash.com/photo-1601921209211-05592b80b4fe?auto=format&amp;fit=crop&amp;q=72&amp;w=900" srcset="https://images.unsplash.com/photo-1601921209211-05592b80b4fe?auto=format&amp;fit=crop&amp;q=72&amp;w=600 600w, https://images.unsplash.com/photo-1601921209211-05592b80b4fe?auto=format&amp;fit=crop&amp;q=72&amp;w=900 900w, https://images.unsplash.com/photo-1601921209211-05592b80b4fe?auto=format&amp;fit=crop&amp;q=72&amp;w=1200 1200w" sizes="(max-width: 1100px) 0px, 22vw" alt="Pizza na krožniku z nožem" loading="lazy" decoding="async"></div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="noga">
+    <div class="ovoj">
+      <dl class="kolofon">
+        <div><dt>Izdaja</dt><dd>Pizzeria Bumerang<br>Lucija Izak s.p.</dd></div>
+        <div><dt>Naslov</dt><dd>Robindvor 103<br>2370 Dravograd<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Robindvor+103%2C+2370+Dravograd" target="_blank" rel="noopener">Navodila za pot ↗</a></dd></div>
+        <div><dt>Telefon</dt><dd><a href="tel:+38651642902">051 642 902</a><br><a href="https://www.facebook.com/Bumerangpizza46/" target="_blank" rel="noopener">Facebook ↗</a></dd></div>
+        <div><dt>Odprto</dt><dd>Pon–čet 9–21<br>Pet 9–22 · Sob 12–22<br>Nedelja zaprto</dd></div>
+      </dl>
+      <p class="opomba" style="color:rgba(244,239,229,.55);margin-top:2.5rem;max-width:44rem">Študentski projekt pri predmetu KIDS, FERI UM. Fotografije: Unsplash (S. Khatkhate, J. M. Núñez Méndez, C. Firth, E. Powers, A. D’Silva, N. Holm).</p>
+      <p class="noga-ime" aria-hidden="true">Bumerang<span>.</span></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
