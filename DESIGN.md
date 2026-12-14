@@ -112,9 +112,9 @@ obrazca in za »Pošlji naročilo«.
 **Navigacija:** ni klasične vrstice z logotipom na sredini.
 - Zgoraj je tanek trak z današnjim delovnim časom (izračuna ga JavaScript) in telefonsko številko.
 - Pod njim je glava: levo napis *Bumerang* v ležeči Newsreader z dodatkom »N° 103«, desno pa
-  povezave *Jedilni list* in *Kontakt* ter *Rezerviraj →* v barvi `pomodoro`.
+  povezave *Domov*, *Jedilni list* in *Kontakt* (kot na žičnem modelu) ter *Rezerviraj →* v barvi `pomodoro`.
 - Trenutno stran označuje 1.5 px podčrtaj. Pod glavo je edina debela črta na strani (3 px `inchiostro`).
-- Na telefonu ostanejo vse tri povezave vidne v eni vrstici, zato skrit meni »hamburger« ni potreben.
+- Na telefonu ostanejo vse povezave vidne v eni vrstici, zato skrit meni »hamburger« ni potreben.
 
 **Črte:** 1 px `inchiostro` za glavne delitve in 1 px `--crta` za vrstice v seznamih. Debelejša
 črta (3 px) se pojavi le enkrat na stran, pod glavo.
