@@ -105,7 +105,7 @@ Osnovna enota je **8 px**.
 ## 5. Komponente
 
 **Povezave za dejanja:** brez gumbov v obliki škatle. Uporabljamo podčrtano besedilo v
-Schibsted 600 s puščico →, ki se ob preletu premakne za 6 px, podčrtaj pa se obarva v `pomodoro`.
+Schibsted 600 s puščico →, ki se ob preletu obarva v `pomodoro`.
 Pravi gumb (polno ozadje `pomodoro`, oglat, brez zaobljenih robov) je samo za oddajo
 obrazca in za »Pošlji naročilo«.
 
@@ -145,14 +145,9 @@ prazno.
 
 ## 6. Gibanje
 
-| Kje | Kaj | Čas |
-|---|---|---|
-| Naslovnica | vrstici naslova se dvigneta iz maske, fotografija se odkrije od leve proti desni (`clip-path`) | 900 ms, zamik 120 ms |
-| Razdelki | ob vstopu v zaslon se pojavijo in dvignejo za 20 px | 700 ms |
-| Zid pizz | izbrano ime dobi barvo `pomodoro`, opis se zamenja s pretapljanjem | 250 ms |
-| Povezave | premik puščice in barva podčrtaja | 200 ms |
-
-Krivulja je `cubic-bezier(.2,.7,.1,1)`. Ob nastavitvi `prefers-reduced-motion` se vse animacije izklopijo.
+Stran nima animacij: ni dvigovanja naslova, odkrivanja fotografij, pojavljanja ob drsenju ali
+povečevanja slik. Ob preletu z miško se spremeni samo barva povezave ali cene, kar pove, da je
+element mogoče klikniti. Stran tako deluje mirno, kot natisnjena revija.
 
 ---
 

@@ -1,6 +1,6 @@
 // Pizzeria Bumerang – skupni JavaScript za vse strani
 // 1) delovni čas danes, 2) naročilo (meni.html), 3) obrazec (kontakt.html),
-// 4) zid pizz (index.html), 5) animacije ob drsenju
+// 4) zid pizz (index.html)
 (function () {
   "use strict";
 
@@ -190,17 +190,13 @@
   function izberi(gumb) {
     pice.forEach(function (g) { g.setAttribute("aria-pressed", g === gumb ? "true" : "false"); });
     var c = gumb.dataset.cene.split("|");
-    opis.classList.add("menjava");
-    setTimeout(function () {
-      opis.innerHTML =
+    opis.innerHTML =
         "<h3></h3><p></p>" +
         '<div class="cene"><span><small>Mala</small>' + c[0] + "</span>" +
         "<span><small>Srednja</small>" + c[1] + "</span>" +
         "<span><small>Velika</small>" + c[2] + "</span></div>";
-      opis.querySelector("h3").textContent = gumb.dataset.ime;
-      opis.querySelector("p").textContent = gumb.dataset.sestavine + " · alergeni " + gumb.dataset.alergeni;
-      opis.classList.remove("menjava");
-    }, 150);
+    opis.querySelector("h3").textContent = gumb.dataset.ime;
+    opis.querySelector("p").textContent = gumb.dataset.sestavine + " · alergeni " + gumb.dataset.alergeni;
   }
   if (opis) {
     pice.forEach(function (g) {
@@ -212,19 +208,4 @@
 
   osvezi();
 
-  /* ---------- 5. Animacije ob drsenju ---------- */
-  var elementi = document.querySelectorAll(".pokazi");
-  if ("IntersectionObserver" in window) {
-    var opazovalec = new IntersectionObserver(function (vnosi) {
-      vnosi.forEach(function (v) {
-        if (v.isIntersecting) {
-          v.target.classList.add("vidno");
-          opazovalec.unobserve(v.target);
-        }
-      });
-    }, { rootMargin: "0px 0px -10% 0px" });
-    elementi.forEach(function (el) { opazovalec.observe(el); });
-  } else {
-    elementi.forEach(function (el) { el.classList.add("vidno"); });
-  }
 })();
