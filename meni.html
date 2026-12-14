@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jedilni list – Pizzeria Bumerang</title>
+  <meta name="description" content="Jedilni list Pizzerije Bumerang: 15 pizz v treh velikostih, špageti, jedi z žara, dodatki in alergeni.">
+  <meta name="theme-color" content="#f4efe5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&amp;family=Schibsted+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="preskoci" href="#vsebina">Preskoči na vsebino</a>
+
+  <div class="trak">
+    <div class="ovoj">
+      <span class="stanje" data-stanje>Robindvor 103, Dravograd</span>
+      <span class="desno">Naročila in rezervacije: <a href="tel:+38651642902">051 642 902</a></span>
+    </div>
+  </div>
+
+  <header class="glava">
+    <div class="ovoj">
+      <a class="znak" href="index.html" aria-label="Pizzeria Bumerang – domov">Bumerang<sup>N° 103</sup></a>
+      <nav aria-label="Glavna navigacija">
+        <ul>
+          <li><a href="meni.html" aria-current="page">Jedilni list <span class="stevec" data-stevec data-prazno="true">0</span></a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a class="rez" href="kontakt.html#obrazec" data-vrsta-povezava="rezervacija">Rezerviraj →</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="vsebina">
+    <header class="glava-strani">
+      <div class="ovoj mreza">
+        <h1>Jedilni <em>list</em></h1>
+        <p class="glava-strani-desno">Klikni ceno in jed se doda v naročilo. Ko končaš, ga pošlji prek obrazca ali pokliči <a class="akcija" href="tel:+38651642902">051 642 902</a></p>
+      </div>
+    </header>
+
+    <div class="ovoj mreza jedilnik">
+      <nav class="kazalo" aria-label="Kategorije">
+        <ol>
+          <li><a href="#pizze"><span>I</span>Pizze</a></li>
+          <li><a href="#spageti"><span>II</span>Špageti</a></li>
+          <li><a href="#zar"><span>III</span>Z žara</a></li>
+          <li><a href="#ocvrto"><span>IV</span>Ocvrto, solate</a></li>
+          <li><a href="#dodatki"><span>V</span>Dodatki</a></li>
+        </ol>
+      </nav>
+
+      <div class="cenik-vsebina">
+        <section class="kategorija" id="pizze" aria-labelledby="pizze-n">
+          <h2 id="pizze-n"><span>I</span>Pizze</h2>
+          <p class="kategorija-opis">Mala, srednja ali velika. Klikni ceno velikosti, ki jo želiš.</p>
+          <div class="velikosti-glava" aria-hidden="true"><span></span><span>Mala</span><span>Srednja</span><span>Velika</span></div>
+          <div class="pica">
+            <div><div class="jed-ime">Klasik<sup aria-label="alergeni 1,6">1,6</sup></div><p class="jed-sestavine">pelati, šunka, sir, gobe</p></div>
+            <button class="cena-gumb" type="button" data-ime="Klasik, mala" data-cena="8.0" aria-label="Dodaj v naročilo: Klasik, mala, 8,00 €"><span class="opis">mala</span>8,00&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Klasik, srednja" data-cena="9.5" aria-label="Dodaj v naročilo: Klasik, srednja, 9,50 €"><span class="opis">srednja</span>9,50&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Klasik, velika" data-cena="18.0" aria-label="Dodaj v naročilo: Klasik, velika, 18,00 €"><span class="opis">velika</span>18,00&nbsp;€</button>
+          </div>
+          <div class="pica">
+            <div><div class="jed-ime">Margerita<sup aria-label="alergeni 1,6">1,6</sup><span class="vegi">vegi</span></div><p class="jed-sestavine">pelati, sir, gobe</p></div>
+            <button class="cena-gumb" type="button" data-ime="Margerita, mala" data-cena="7.5" aria-label="Dodaj v naročilo: Margerita, mala, 7,50 €"><span class="opis">mala</span>7,50&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Margerita, srednja" data-cena="8.5" aria-label="Dodaj v naročilo: Margerita, srednja, 8,50 €"><span class="opis">srednja</span>8,50&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Margerita, velika" data-cena="17.0" aria-label="Dodaj v naročilo: Margerita, velika, 17,00 €"><span class="opis">velika</span>17,00&nbsp;€</button>
+          </div>
+          <div class="pica">
+            <div><div class="jed-ime">Vražja<sup aria-label="alergeni 1,6">1,6</sup></div><p class="jed-sestavine">pelati, šunka, sir, slanina, tabasco, feferoni, gobe</p></div>
+            <button class="cena-gumb" type="button" data-ime="Vražja, mala" data-cena="9.0" aria-label="Dodaj v naročilo: Vražja, mala, 9,00 €"><span class="opis">mala</span>9,00&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Vražja, srednja" data-cena="10.5" aria-label="Dodaj v naročilo: Vražja, srednja, 10,50 €"><span class="opis">srednja</span>10,50&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Vražja, velika" data-cena="19.4" aria-label="Dodaj v naročilo: Vražja, velika, 19,40 €"><span class="opis">velika</span>19,40&nbsp;€</button>
+          </div>
+          <div class="pica">
+            <div><div class="jed-ime">Kmečka<sup aria-label="alergeni 1,6">1,6</sup></div><p class="jed-sestavine">pelati, sir, suha salama, paprika, česen, skuta</p></div>
+            <button class="cena-gumb" type="button" data-ime="Kmečka, mala" data-cena="9.0" aria-label="Dodaj v naročilo: Kmečka, mala, 9,00 €"><span class="opis">mala</span>9,00&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Kmečka, srednja" data-cena="10.5" aria-label="Dodaj v naročilo: Kmečka, srednja, 10,50 €"><span class="opis">srednja</span>10,50&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Kmečka, velika" data-cena="19.0" aria-label="Dodaj v naročilo: Kmečka, velika, 19,00 €"><span class="opis">velika</span>19,00&nbsp;€</button>
+          </div>
+          <div class="pica">
+            <div><div class="jed-ime">Vegetarijanska<sup aria-label="alergeni 1,6">1,6</sup><span class="vegi">vegi</span></div><p class="jed-sestavine">pelati, sir, koruza, olive, paprika, artičoke, gobe</p></div>
+            <button class="cena-gumb" type="button" data-ime="Vegetarijanska, mala" data-cena="9.0" aria-label="Dodaj v naročilo: Vegetarijanska, mala, 9,00 €"><span class="opis">mala</span>9,00&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Vegetarijanska, srednja" data-cena="10.0" aria-label="Dodaj v naročilo: Vegetarijanska, srednja, 10,00 €"><span class="opis">srednja</span>10,00&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Vegetarijanska, velika" data-cena="19.0" aria-label="Dodaj v naročilo: Vegetarijanska, velika, 19,00 €"><span class="opis">velika</span>19,00&nbsp;€</button>
+          </div>
+          <div class="pica">
+            <div><div class="jed-ime">Mesna<sup aria-label="alergeni 1,6,9">1,6,9</sup></div><p class="jed-sestavine">pelati, sir, mleto goveje meso, sladki feferoni, gobe</p></div>
+            <button class="cena-gumb" type="button" data-ime="Mesna, mala" data-cena="9.0" aria-label="Dodaj v naročilo: Mesna, mala, 9,00 €"><span class="opis">mala</span>9,00&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Mesna, srednja" data-cena="10.5" aria-label="Dodaj v naročilo: Mesna, srednja, 10,50 €"><span class="opis">srednja</span>10,50&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Mesna, velika" data-cena="19.6" aria-label="Dodaj v naročilo: Mesna, velika, 19,60 €"><span class="opis">velika</span>19,60&nbsp;€</button>
+          </div>
+          <div class="pica">
+            <div><div class="jed-ime">Tunina<sup aria-label="alergeni 1,4,6">1,4,6</sup></div><p class="jed-sestavine">pelati, sir, tuna, čebula, olive</p></div>
+            <button class="cena-gumb" type="button" data-ime="Tunina, mala" data-cena="9.0" aria-label="Dodaj v naročilo: Tunina, mala, 9,00 €"><span class="opis">mala</span>9,00&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Tunina, srednja" data-cena="10.0" aria-label="Dodaj v naročilo: Tunina, srednja, 10,00 €"><span class="opis">srednja</span>10,00&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Tunina, velika" data-cena="19.0" aria-label="Dodaj v naročilo: Tunina, velika, 19,00 €"><span class="opis">velika</span>19,00&nbsp;€</button>
+          </div>
+          <div class="pica">
+            <div><div class="jed-ime">Kraška<sup aria-label="alergeni 1,6">1,6</sup></div><p class="jed-sestavine">pelati, sir, pršut, olive, gobe</p></div>
+            <button class="cena-gumb" type="button" data-ime="Kraška, mala" data-cena="9.5" aria-label="Dodaj v naročilo: Kraška, mala, 9,50 €"><span class="opis">mala</span>9,50&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Kraška, srednja" data-cena="10.5" aria-label="Dodaj v naročilo: Kraška, srednja, 10,50 €"><span class="opis">srednja</span>10,50&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Kraška, velika" data-cena="20.0" aria-label="Dodaj v naročilo: Kraška, velika, 20,00 €"><span class="opis">velika</span>20,00&nbsp;€</button>
+          </div>
+          <div class="pica">
+            <div><div class="jed-ime">Morska<sup aria-label="alergeni 1,2,4,6,10">1,2,4,6,10</sup></div><p class="jed-sestavine">pelati, sir, morski sadeži, česen, olive</p></div>
+            <button class="cena-gumb" type="button" data-ime="Morska, mala" data-cena="9.5" aria-label="Dodaj v naročilo: Morska, mala, 9,50 €"><span class="opis">mala</span>9,50&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Morska, srednja" data-cena="10.5" aria-label="Dodaj v naročilo: Morska, srednja, 10,50 €"><span class="opis">srednja</span>10,50&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Morska, velika" data-cena="20.6" aria-label="Dodaj v naročilo: Morska, velika, 20,60 €"><span class="opis">velika</span>20,60&nbsp;€</button>
+          </div>
+          <div class="pica">
+            <div><div class="jed-ime">Mocarela<sup aria-label="alergeni 1,6">1,6</sup></div><p class="jed-sestavine">pelati, sir, mocarela, bovizola, kisla smetana</p></div>
+            <button class="cena-gumb" type="button" data-ime="Mocarela, mala" data-cena="9.0" aria-label="Dodaj v naročilo: Mocarela, mala, 9,00 €"><span class="opis">mala</span>9,00&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Mocarela, srednja" data-cena="10.0" aria-label="Dodaj v naročilo: Mocarela, srednja, 10,00 €"><span class="opis">srednja</span>10,00&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Mocarela, velika" data-cena="19.6" aria-label="Dodaj v naročilo: Mocarela, velika, 19,60 €"><span class="opis">velika</span>19,60&nbsp;€</button>
+          </div>
+          <div class="pica">
+            <div><div class="jed-ime">Mehiška<sup aria-label="alergeni 1,6,11">1,6,11</sup></div><p class="jed-sestavine">pelati, sir, slanina, pikantna salama, koruza, nacho sir, fižol, feferoni</p></div>
+            <button class="cena-gumb" type="button" data-ime="Mehiška, mala" data-cena="9.0" aria-label="Dodaj v naročilo: Mehiška, mala, 9,00 €"><span class="opis">mala</span>9,00&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Mehiška, srednja" data-cena="10.5" aria-label="Dodaj v naročilo: Mehiška, srednja, 10,50 €"><span class="opis">srednja</span>10,50&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Mehiška, velika" data-cena="20.6" aria-label="Dodaj v naročilo: Mehiška, velika, 20,60 €"><span class="opis">velika</span>20,60&nbsp;€</button>
+          </div>
+          <div class="pica">
+            <div><div class="jed-ime">Bumerang<sup aria-label="alergeni 1,6">1,6</sup></div><p class="jed-sestavine">pelati, šunka, sir, slanina, suha salama, goveje mleto meso, paprika, olive, artičoke, sladki feferoni, gobe, skuta</p></div>
+            <button class="cena-gumb" type="button" data-ime="Bumerang, mala" data-cena="9.5" aria-label="Dodaj v naročilo: Bumerang, mala, 9,50 €"><span class="opis">mala</span>9,50&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Bumerang, srednja" data-cena="11.5" aria-label="Dodaj v naročilo: Bumerang, srednja, 11,50 €"><span class="opis">srednja</span>11,50&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Bumerang, velika" data-cena="22.0" aria-label="Dodaj v naročilo: Bumerang, velika, 22,00 €"><span class="opis">velika</span>22,00&nbsp;€</button>
+          </div>
+          <div class="pica">
+            <div><div class="jed-ime">Kebab pizza<sup aria-label="alergeni 1,5,6,7,11">1,5,6,7,11</sup></div><p class="jed-sestavine">pelati, sir, paprika, piščančje kebab meso, omake</p></div>
+            <button class="cena-gumb" type="button" data-ime="Kebab pizza, mala" data-cena="9.0" aria-label="Dodaj v naročilo: Kebab pizza, mala, 9,00 €"><span class="opis">mala</span>9,00&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Kebab pizza, srednja" data-cena="10.5" aria-label="Dodaj v naročilo: Kebab pizza, srednja, 10,50 €"><span class="opis">srednja</span>10,50&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Kebab pizza, velika" data-cena="20.0" aria-label="Dodaj v naročilo: Kebab pizza, velika, 20,00 €"><span class="opis">velika</span>20,00&nbsp;€</button>
+          </div>
+          <div class="pica">
+            <div><div class="jed-ime">Pohorska<sup aria-label="alergeni 1,6">1,6</sup></div><p class="jed-sestavine">pelati, sir, slanina, koruza, čebula, kisla smetana</p></div>
+            <button class="cena-gumb" type="button" data-ime="Pohorska, mala" data-cena="9.0" aria-label="Dodaj v naročilo: Pohorska, mala, 9,00 €"><span class="opis">mala</span>9,00&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Pohorska, srednja" data-cena="10.5" aria-label="Dodaj v naročilo: Pohorska, srednja, 10,50 €"><span class="opis">srednja</span>10,50&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Pohorska, velika" data-cena="20.0" aria-label="Dodaj v naročilo: Pohorska, velika, 20,00 €"><span class="opis">velika</span>20,00&nbsp;€</button>
+          </div>
+          <div class="pica">
+            <div><div class="jed-ime">Pizza Oaza<sup aria-label="alergeni 1,6">1,6</sup></div><p class="jed-sestavine">pelati, sir, slanina, parmezan, kapre, rukola</p></div>
+            <button class="cena-gumb" type="button" data-ime="Pizza Oaza, mala" data-cena="9.0" aria-label="Dodaj v naročilo: Pizza Oaza, mala, 9,00 €"><span class="opis">mala</span>9,00&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Pizza Oaza, srednja" data-cena="11.0" aria-label="Dodaj v naročilo: Pizza Oaza, srednja, 11,00 €"><span class="opis">srednja</span>11,00&nbsp;€</button><button class="cena-gumb" type="button" data-ime="Pizza Oaza, velika" data-cena="20.6" aria-label="Dodaj v naročilo: Pizza Oaza, velika, 20,60 €"><span class="opis">velika</span>20,60&nbsp;€</button>
+          </div>
+        </section>
+
+        <figure class="foto cenik-foto">
+          <div class="okvir"><img src="https://images.unsplash.com/photo-1559160582-eab6966b680f?auto=format&amp;fit=crop&amp;q=72&amp;w=1200" srcset="https://images.unsplash.com/photo-1559160582-eab6966b680f?auto=format&amp;fit=crop&amp;q=72&amp;w=800 800w, https://images.unsplash.com/photo-1559160582-eab6966b680f?auto=format&amp;fit=crop&amp;q=72&amp;w=1200 1200w, https://images.unsplash.com/photo-1559160582-eab6966b680f?auto=format&amp;fit=crop&amp;q=72&amp;w=1800 1800w" sizes="(max-width: 1100px) 100vw, 55vw" alt="Dve pizzi z zelenjavo in rukolo na leseni mizi" loading="lazy" decoding="async"></div>
+          <figcaption><b>Fig. 5</b>Dve srednji ali ena velika? Odvisno od lakote.</figcaption>
+        </figure>
+
+        <section class="kategorija" id="spageti" aria-labelledby="spageti-n">
+          <h2 id="spageti-n"><span>II</span>Špageti</h2>
+          <p class="kategorija-opis">Zapečeni s sirom.</p>
+          <div class="jed">
+            <div><div class="jed-ime">Carbonara<sup aria-label="alergeni 1,6">1,6</sup></div><p class="jed-sestavine">slanina, smetanova omaka, gobe, zapečen sir</p></div>
+            <button class="cena-gumb" type="button" data-ime="Carbonara" data-cena="7.0" aria-label="Dodaj v naročilo: Carbonara, 7,00 €">7,00&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Bolonjski<sup aria-label="alergeni 1,6,9">1,6,9</sup></div><p class="jed-sestavine">mleto goveje meso, pelati, zapečen sir</p></div>
+            <button class="cena-gumb" type="button" data-ime="Bolonjski" data-cena="8.0" aria-label="Dodaj v naročilo: Bolonjski, 8,00 €">8,00&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Tunini<sup aria-label="alergeni 1,6">1,6</sup></div><p class="jed-sestavine">tuna, pelati, zapečen sir</p></div>
+            <button class="cena-gumb" type="button" data-ime="Tunini" data-cena="7.0" aria-label="Dodaj v naročilo: Tunini, 7,00 €">7,00&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Polovička špageti<sup aria-label="alergeni 1,6">1,6</sup></div></div>
+            <button class="cena-gumb" type="button" data-ime="Polovička špageti" data-cena="5.5" aria-label="Dodaj v naročilo: Polovička špageti, 5,50 €">5,50&nbsp;€</button>
+          </div>
+        </section>
+
+        <section class="kategorija" id="zar" aria-labelledby="zar-n">
+          <h2 id="zar-n"><span>III</span>Z žara</h2>
+          <p class="kategorija-opis">Burgerji, čevapčiči, piščanec in kebab.</p>
+          <div class="jed">
+            <div><div class="jed-ime">Hamburger<sup aria-label="alergeni 1,3,5,6,7,8,11">1,3,5,6,7,8,11</sup></div><p class="jed-sestavine">lepinja, omaka, pleskavica, zelenjava</p></div>
+            <button class="cena-gumb" type="button" data-ime="Hamburger" data-cena="6.5" aria-label="Dodaj v naročilo: Hamburger, 6,50 €">6,50&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Hamburger meni<sup aria-label="alergeni 1,3,5,6,7,8,11">1,3,5,6,7,8,11</sup></div><p class="jed-sestavine">hamburger, ocvrt krompirček</p></div>
+            <button class="cena-gumb" type="button" data-ime="Hamburger meni" data-cena="7.8" aria-label="Dodaj v naročilo: Hamburger meni, 7,80 €">7,80&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Cheeseburger<sup aria-label="alergeni 1,3,5,6,7,8,11">1,3,5,6,7,8,11</sup></div><p class="jed-sestavine">lepinja, omaka, pleskavica, sir, zelenjava</p></div>
+            <button class="cena-gumb" type="button" data-ime="Cheeseburger" data-cena="7.7" aria-label="Dodaj v naročilo: Cheeseburger, 7,70 €">7,70&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Cheeseburger meni<sup aria-label="alergeni 1,3,5,6,7,8,11">1,3,5,6,7,8,11</sup></div><p class="jed-sestavine">cheeseburger, ocvrt krompirček</p></div>
+            <button class="cena-gumb" type="button" data-ime="Cheeseburger meni" data-cena="8.8" aria-label="Dodaj v naročilo: Cheeseburger meni, 8,80 €">8,80&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Vegiburger<sup aria-label="alergeni 1,3,5,6,7,8,11">1,3,5,6,7,8,11</sup><span class="vegi">vegi</span></div><p class="jed-sestavine">lepinja, omaka, sir, zelenjava</p></div>
+            <button class="cena-gumb" type="button" data-ime="Vegiburger" data-cena="6.0" aria-label="Dodaj v naročilo: Vegiburger, 6,00 €">6,00&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Vegiburger meni<sup aria-label="alergeni 1,3,5,6,7,8,11">1,3,5,6,7,8,11</sup><span class="vegi">vegi</span></div><p class="jed-sestavine">vegiburger, ocvrt krompirček</p></div>
+            <button class="cena-gumb" type="button" data-ime="Vegiburger meni" data-cena="7.0" aria-label="Dodaj v naročilo: Vegiburger meni, 7,00 €">7,00&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Čevapčiči s prilogo<sup aria-label="alergeni 1,8,11">1,8,11</sup></div><p class="jed-sestavine">čevapčiči, ocvrt krompirček ali lepinja, ajvar, senf, čebula</p></div>
+            <button class="cena-gumb" type="button" data-ime="Čevapčiči s prilogo" data-cena="8.5" aria-label="Dodaj v naročilo: Čevapčiči s prilogo, 8,50 €">8,50&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Pohanček<sup aria-label="alergeni 1,2,3,5,6,7,8,11">1,2,3,5,6,7,8,11</sup></div><p class="jed-sestavine">lepinja, omaka, piščančje meso, zelenjava</p></div>
+            <button class="cena-gumb" type="button" data-ime="Pohanček" data-cena="8.0" aria-label="Dodaj v naročilo: Pohanček, 8,00 €">8,00&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Pohanček meni<sup aria-label="alergeni 1,2,3,5,6,7,8,11">1,2,3,5,6,7,8,11</sup></div><p class="jed-sestavine">pohanček, ocvrt krompirček</p></div>
+            <button class="cena-gumb" type="button" data-ime="Pohanček meni" data-cena="9.2" aria-label="Dodaj v naročilo: Pohanček meni, 9,20 €">9,20&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Kebab krožnik<sup aria-label="alergeni 1,3,5,6,7,8,11">1,3,5,6,7,8,11</sup></div><p class="jed-sestavine">piščančji kebab, krompirjevi krhlji, zelenjava, omaka</p></div>
+            <button class="cena-gumb" type="button" data-ime="Kebab krožnik" data-cena="9.0" aria-label="Dodaj v naročilo: Kebab krožnik, 9,00 €">9,00&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Piščančji medaljončki<sup aria-label="alergeni 1,3,6">1,3,6</sup></div><p class="jed-sestavine">medaljoni, ocvrt krompirček, omaka</p></div>
+            <button class="cena-gumb" type="button" data-ime="Piščančji medaljončki" data-cena="8.0" aria-label="Dodaj v naročilo: Piščančji medaljončki, 8,00 €">8,00&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Perutničke s prilogo<sup aria-label="alergeni 1,3,5,6,7,8,11">1,3,5,6,7,8,11</sup></div><p class="jed-sestavine">900 g, ocvrti krompirjevi krhlji, omaka</p></div>
+            <button class="cena-gumb" type="button" data-ime="Perutničke s prilogo" data-cena="12.0" aria-label="Dodaj v naročilo: Perutničke s prilogo, 12,00 €">12,00&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Perutničke, polovička<sup aria-label="alergeni 1,3,5,6,7,8,11">1,3,5,6,7,8,11</sup></div></div>
+            <button class="cena-gumb" type="button" data-ime="Perutničke, polovička" data-cena="8.5" aria-label="Dodaj v naročilo: Perutničke, polovička, 8,50 €">8,50&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Piščančji dunajski zrezek s prilogo<sup aria-label="alergeni 1,3 · sledovi 6">1,3 · sledovi 6</sup></div></div>
+            <button class="cena-gumb" type="button" data-ime="Piščančji dunajski zrezek s prilogo" data-cena="7.5" aria-label="Dodaj v naročilo: Piščančji dunajski zrezek s prilogo, 7,50 €">7,50&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Piščančji cordon bleu<sup aria-label="alergeni 1,3,6">1,3,6</sup></div></div>
+            <button class="cena-gumb" type="button" data-ime="Piščančji cordon bleu" data-cena="10.0" aria-label="Dodaj v naročilo: Piščančji cordon bleu, 10,00 €">10,00&nbsp;€</button>
+          </div>
+        </section>
+
+        <section class="kategorija" id="ocvrto" aria-labelledby="ocvrto-n">
+          <h2 id="ocvrto-n"><span>IV</span>Ocvrto in solate</h2>
+          <p class="kategorija-opis">Za k pizzi ali namesto nje.</p>
+          <div class="jed">
+            <div><div class="jed-ime">Ocvrt krompirček<sup aria-label="alergeni sledovi 1,3,6">sledovi 1,3,6</sup></div></div>
+            <button class="cena-gumb" type="button" data-ime="Ocvrt krompirček" data-cena="3.0" aria-label="Dodaj v naročilo: Ocvrt krompirček, 3,00 €">3,00&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Krhlji<sup aria-label="alergeni sledovi 1,3,6">sledovi 1,3,6</sup></div></div>
+            <button class="cena-gumb" type="button" data-ime="Krhlji" data-cena="3.5" aria-label="Dodaj v naročilo: Krhlji, 3,50 €">3,50&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Mozzarella palčke s prilogo<sup aria-label="alergeni 1,6">1,6</sup></div></div>
+            <button class="cena-gumb" type="button" data-ime="Mozzarella palčke s prilogo" data-cena="8.3" aria-label="Dodaj v naročilo: Mozzarella palčke s prilogo, 8,30 €">8,30&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Ocvrt sir s prilogo<sup aria-label="alergeni 1,6 · sledovi 3">1,6 · sledovi 3</sup></div></div>
+            <button class="cena-gumb" type="button" data-ime="Ocvrt sir s prilogo" data-cena="8.0" aria-label="Dodaj v naročilo: Ocvrt sir s prilogo, 8,00 €">8,00&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Čebulni obročki s prilogo<sup aria-label="alergeni 1 · sledovi 3,6">1 · sledovi 3,6</sup></div></div>
+            <button class="cena-gumb" type="button" data-ime="Čebulni obročki s prilogo" data-cena="6.2" aria-label="Dodaj v naročilo: Čebulni obročki s prilogo, 6,20 €">6,20&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Solata s piščančjim kebabom<sup aria-label="alergeni 1,3,5,6,7,11">1,3,5,6,7,11</sup></div><p class="jed-sestavine">zelena solata, paradižnik, zelje, čebula, koruza, piščančji kebab, preliv</p></div>
+            <button class="cena-gumb" type="button" data-ime="Solata s piščančjim kebabom" data-cena="8.5" aria-label="Dodaj v naročilo: Solata s piščančjim kebabom, 8,50 €">8,50&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Solata z mozzarela palčkami<sup aria-label="alergeni 1,6">1,6</sup></div><p class="jed-sestavine">zelena solata, paradižnik, zelje, koruza, čebula, kruh, preliv</p></div>
+            <button class="cena-gumb" type="button" data-ime="Solata z mozzarela palčkami" data-cena="8.5" aria-label="Dodaj v naročilo: Solata z mozzarela palčkami, 8,50 €">8,50&nbsp;€</button>
+          </div>
+          <div class="jed">
+            <div><div class="jed-ime">Pizza kruh s česnom in sirom<sup aria-label="alergeni 1,6">1,6</sup></div></div>
+            <button class="cena-gumb" type="button" data-ime="Pizza kruh s česnom in sirom" data-cena="6.0" aria-label="Dodaj v naročilo: Pizza kruh s česnom in sirom, 6,00 €">6,00&nbsp;€</button>
+          </div>
+        </section>
+
+        <section class="kategorija" id="dodatki" aria-labelledby="dodatki-n">
+          <h2 id="dodatki-n"><span>V</span>Dodatki in dostava</h2>
+          <table class="dodatki">
+            <tr><th scope="row">Pizza kruh s česnom in sirom</th><td>6,00&nbsp;€</td></tr>
+            <tr><th scope="row">Sir, šunka, tuna, slanina, suha salama, mleto meso, pršut, morski sadeži, bovizola, mocarela, nacho sir, pikantna salama, rukola, kebab meso, parmezan</th><td>1,80&nbsp;€</td></tr>
+            <tr><th scope="row">Pleskavica, mala mešana solata</th><td>3,00&nbsp;€</td></tr>
+            <tr><th scope="row">Olive, artičoke, kisla smetana, skuta, tržaška omaka, majoneza, lepinja, sladko-kisla omaka, paradižnik, tatarska omaka, kebab omaka, zelje, pizza kruh, kapre</th><td>1,50&nbsp;€</td></tr>
+            <tr><th scope="row">Gobe, koruza, feferoni, paprika, jajce, čebula, fižol</th><td>1,30&nbsp;€</td></tr>
+            <tr><th scope="row">Testo za pizzo</th><td>2,80&nbsp;€</td></tr>
+          </table>
+          <table class="dodatki">
+            <caption>Embalaža in dostava</caption>
+            <tr><th scope="row">Karton za pizzo – velika</th><td>1,50&nbsp;€</td></tr>
+            <tr><th scope="row">Karton za pizzo – mala, srednja</th><td>1,00&nbsp;€</td></tr>
+            <tr><th scope="row">Embalaža za špagete</th><td>1,20&nbsp;€</td></tr>
+            <tr><th scope="row">Embalaža mala</th><td>0,60&nbsp;€</td></tr>
+            <tr><th scope="row">Dostava</th><td>od 1,50&nbsp;€</td></tr>
+          </table>
+          <p class="opomba">Dodatki na veliki pizzi se obračunajo trikratno. Pri srednji pizzi z dvema okusoma se obračuna dražji.</p>
+        </section>
+
+        <section class="alergeni" aria-labelledby="alergeni-n">
+          <h2 id="alergeni-n">Alergeni</h2>
+          <!-- TODO: preveri alergena 4 in 5 na jedilnem listu (na fotografiji sta bila odrezana) -->
+          <ol>
+            <li>žito, ki vsebuje gluten</li><li>raki</li><li>jajca</li><li>ribe</li><li>soja</li><li>mleko in mlečni izdelki</li>
+            <li>zelena</li><li>sezamovo seme</li><li>žveplov dioksid in sulfiti</li><li>mehkužci</li><li>gorčično seme</li>
+          </ol>
+          <p>Številke ob imenih jedi označujejo alergene. Vse cene so v evrih in vključujejo DDV.</p>
+        </section>
+      </div>
+
+      <aside class="listek" aria-labelledby="listek-n">
+        <h2 id="listek-n">Tvoje <em>naročilo</em></h2>
+        <p class="listek-pod">Pizzeria Bumerang · Robindvor 103</p>
+        <ul class="listek-seznam" data-listek></ul>
+        <div class="listek-skupaj"><span>Skupaj</span><strong data-skupaj>0,00&nbsp;€</strong></div>
+        <a class="gumb" href="kontakt.html#obrazec" data-naprej aria-disabled="true">Pošlji naročilo</a>
+        <p class="listek-opomba">Plačilo ob prevzemu ali dostavi. Embalaža in dostava se obračunata posebej.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="noga">
+    <div class="ovoj">
+      <dl class="kolofon">
+        <div><dt>Izdaja</dt><dd>Pizzeria Bumerang<br>Lucija Izak s.p.</dd></div>
+        <div><dt>Naslov</dt><dd>Robindvor 103<br>2370 Dravograd<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Robindvor+103%2C+2370+Dravograd" target="_blank" rel="noopener">Navodila za pot ↗</a></dd></div>
+        <div><dt>Telefon</dt><dd><a href="tel:+38651642902">051 642 902</a><br><a href="https://www.facebook.com/Bumerangpizza46/" target="_blank" rel="noopener">Facebook ↗</a></dd></div>
+        <div><dt>Odprto</dt><dd>Pon–čet 9–21<br>Pet 9–22 · Sob 12–22<br>Nedelja zaprto</dd></div>
+      </dl>
+      <p class="opomba" style="color:rgba(244,239,229,.55);margin-top:2.5rem;max-width:44rem">Študentski projekt pri predmetu KIDS, FERI UM. Fotografije: Unsplash (S. Khatkhate, J. M. Núñez Méndez, C. Firth, E. Powers, A. D’Silva, N. Holm).</p>
+      <p class="noga-ime" aria-hidden="true">Bumerang<span>.</span></p>
+    </div>
+  </footer>
+
+  <a class="narocilo-trak" href="kontakt.html#obrazec" data-trak>
+    <span>Naročilo · <span data-kosov>0</span> kos.</span>
+    <strong data-skupaj>0,00&nbsp;€</strong>
+  </a>
+  <script src="js/main.js"></script>
+</body>
+</html>
