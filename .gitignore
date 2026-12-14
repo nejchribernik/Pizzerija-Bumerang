@@ -1,0 +1,16 @@
+# LaTeX pomožne datoteke
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Sistemske datoteke
+.DS_Store
+Thumbs.db
+
+# Nastavitve urejevalnika
+.vscode/
+.idea/
