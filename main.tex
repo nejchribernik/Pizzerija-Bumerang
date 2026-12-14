@@ -3,15 +3,23 @@
 \usepackage[T1]{fontenc}
 \usepackage[slovene]{babel}
 \usepackage{graphicx}
-\usepackage{url}
 \usepackage[margin=2.5cm]{geometry}
+\usepackage{array}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
 
 \graphicspath{{slike/}}
 
+% Če slike še ni, se namesto nje izriše okvir z imenom manjkajoče datoteke,
+% zato se dokument prevede tudi brez posnetkov zaslona.
 \newcommand{\slika}[2]{%
   \IfFileExists{slike/#1}
     {\includegraphics[width=#2\textwidth]{#1}}
     {\fbox{\parbox[c][6cm][c]{0.85\textwidth}{\centering Manjka slika:\\ \texttt{slike/#1}}}}}
+
+% Povezava do objavljene strani -- preveri v Settings > Pages, ko je objava vklopljena.
+\newcommand{\stran}{\url{https://nejchribernik.github.io/Pizzerija-Bumerang/}}
+\newcommand{\repo}{\url{https://github.com/nejchribernik/Pizzerija-Bumerang}}
 
 \begin{document}
 
@@ -22,211 +30,275 @@
    Informatika in tehnologije komuniciranja\\}
   \vfill
   {\Huge\bfseries Spletna stran za Pizzerijo Bumerang\\[0.4cm]}
-  {\Large Pregled obstoječih rešitev\\[0.3cm]}
-  {\large Naloga 6: Priprava na razvoj\\}
+  {\Large Dokumentacija\\[0.3cm]}
+  {\large Naloga 7: Razvoj spletne strani\\}
   \vfill
   {\large
    Nejc Hribernik (vodja)\\
    Aleks Rožič\\
    Anej Sgerm\\}
   \vfill
-  {\large Maribor, november 2026}
+  {\large Maribor, december 2026}
 \end{titlepage}
 
 \tableofcontents
 \newpage
 
-\section{Uvod}
+%=====================================================================
+\section{Opis spletne strani}
 
-Pizzerija Bumerang je pizzerija v Dravogradu. Naš cilj je zanjo izdelati
-spletno stran, na kateri bodo obiskovalci lahko spoznali lokal, pregledali
-jedilnik, oddali naročilo ter rezervirali mizo.
+Pizzerija Bumerang je pizzerija na naslovu Robindvor 103 v Dravogradu. Za
+njo smo izdelali spletno stran, na kateri obiskovalec spozna lokal, pregleda
+jedilni list, sestavi naročilo ter rezervira mizo ali pošlje vprašanje.
+Stran smo izdelali na podlagi seznama funkcionalnosti in žičnih modelov iz
+prejšnje naloge.
 
-Preden začnemo z razvojem, smo pregledali tri obstoječe rešitve, ki ponujajo
-podobne storitve: spletno stran mednarodne verige Papa John's, spletno stran
-mariborske Pizzerie Toscana ter slovensko platformo za dostavo hrane
-ehrana.si. Pri vsaki smo opisali, čemu je namenjena, katere so njene ključne
-funkcionalnosti ter kakšne so njene prednosti in slabosti. Ugotovitve smo
-uporabili pri oblikovanju seznama funkcionalnosti in žičnih modelov
-(wireframov) naše spletne strani.
+Stran je objavljena na GitHub Pages: \stran. Izvorna koda je v repozitoriju
+\repo.
 
-\section{Obstoječa rešitev 1: Papa John's (papajohns.de)}
-
-\subsection*{Kratek opis}
-Papa John's je mednarodna veriga pizzerij. Njena nemška spletna stran omogoča
-naročanje pic in drugih jedi z dostavo ali osebnim prevzemom. Namenjena je
-strankam, ki želijo hrano hitro naročiti prek spleta, brez klica
-\cite{papajohns}.
-
-\subsection*{Ključne funkcionalnosti}
+Spletna stran ima tri podstrani:
 \begin{itemize}
-  \item vnos naslova (ulica, hišna številka, poštna številka) ali uporaba trenutne lokacije,
-  \item izbira med dostavo (\textit{Delivery}) in prevzemom (\textit{Collection}),
-  \item prikaz predvidenega časa dostave (od 30 minut),
-  \item prikaz akcij in paketov (npr.\ pica in prigrizek ali sladica),
-  \item pregled jedilnika po kategorijah (npr.\ toplo pečeni sendviči),
-  \item menjava jezika med nemščino in angleščino.
+  \item \textbf{Domov} (\texttt{index.html}) -- predstavitev pizzerije,
+        pregled vseh pizz s sestavinami in cenami, jedi z žara, naslov in
+        delovni čas;
+  \item \textbf{Jedilni list} (\texttt{meni.html}) -- celoten cenik po
+        kategorijah, iz katerega obiskovalec sestavi naročilo;
+  \item \textbf{Kontakt} (\texttt{kontakt.html}) -- kontaktni podatki,
+        delovni čas, zemljevid in obrazec za rezervacijo, naročilo ali
+        vprašanje.
 \end{itemize}
 
-\subsection*{Prednosti}
-\begin{itemize}
-  \item stran je pregledna,
-  \item naročanje se začne že na vrhu domače strani z vnosom naslova,
-  \item akcije so velike in opazne,
-  \item izbira med dostavo in prevzemom je enostavna,
-  \item na voljo je angleški jezik.
-\end{itemize}
+%=====================================================================
+\section{Tehnični del}
 
-\subsection*{Slabosti}
-\begin{itemize}
-  \item velik oglasni pas zavzame veliko prostora,
-  \item jedilnik je viden šele ob drsenju navzdol,
-  \item nekatere akcije veljajo le v izbranih poslovalnicah.
-\end{itemize}
+\subsection{Struktura projekta}
 
-\begin{figure}[h]
+Tabela~\ref{tab:struktura} prikazuje mape in datoteke v repozitoriju ter
+njihov namen.
+
+\begin{table}[H]
   \centering
-  \slika{resitev1.png}{0.95}
-  \caption{Domača stran Papa John's (papajohns.de) \cite{papajohns}.}
-  \label{fig:papajohns}
+  \begin{tabular}{|>{\raggedright}p{0.36\textwidth}|p{0.54\textwidth}|}
+    \hline
+    \textbf{Datoteka ali mapa} & \textbf{Namen} \\ \hline
+    \texttt{index.html} & začetna stran (Domov) \\ \hline
+    \texttt{meni.html} & jedilni list s cenami in naročilom \\ \hline
+    \texttt{kontakt.html} & kontaktni podatki, zemljevid in obrazec \\ \hline
+    \texttt{css/style.css} & skupna datoteka z oblikovanjem, ki jo
+      uporabljajo vse tri strani \\ \hline
+    \texttt{js/main.js} & skupni JavaScript: prikaz, ali je lokal
+      trenutno odprt, naročilo, obrazec in izbira pizze na začetni
+      strani \\ \hline
+    \texttt{DESIGN.md} & opis oblikovnega sistema (barve, pisave,
+      postavitev), iz katerega izhaja \texttt{style.css} \\ \hline
+    \texttt{.github/workflows/pages.yml} & GitHub Action, ki stran ob
+      spremembi na veji \texttt{main} objavi na GitHub Pages \\ \hline
+    \texttt{.gitignore} & datoteke, ki jim Git ne sledi: pomožne datoteke
+      LaTeX-a (\texttt{*.aux}, \texttt{*.log}, \texttt{*.toc} \dots),
+      sistemske datoteke (\texttt{.DS\_Store}, \texttt{Thumbs.db}) in
+      nastavitve urejevalnika (\texttt{.vscode/}, \texttt{.idea/}) \\ \hline
+    \texttt{README.md} & opis projekta in povezava do objavljene strani \\ \hline
+    \texttt{FUNKCIONALNOSTI.md} & seznam funkcionalnosti iz prejšnje
+      naloge \\ \hline
+    \texttt{wireframe.png} & žični modeli vseh treh strani \\ \hline
+    \texttt{main.tex}, \texttt{main.pdf} & ta dokumentacija v LaTeX-u in
+      prevedena različica PDF \\ \hline
+    \texttt{slike/} & posnetki zaslona, uporabljeni v dokumentaciji \\ \hline
+  \end{tabular}
+  \caption{Struktura repozitorija.}
+  \label{tab:struktura}
+\end{table}
+
+\subsection{Opis strani in povezave med njimi}
+
+Vse tri strani imajo enako zgornjo vrstico, glavo in nogo:
+\begin{itemize}
+  \item \textbf{zgornja vrstica} prikazuje, ali je lokal trenutno odprt
+        (npr.\ \emph{Danes odprto do 21.00}), in telefonsko številko;
+  \item \textbf{glava} vsebuje ime \emph{Bumerang}, ki je povezava na
+        \texttt{index.html}, in navigacijo s povezavami \emph{Domov}
+        (\texttt{index.html}), \emph{Jedilni list} (\texttt{meni.html}),
+        \emph{Kontakt} (\texttt{kontakt.html}) in \emph{Rezerviraj}
+        (obrazec na \texttt{kontakt.html}); ob \emph{Jedilnem listu} je
+        števec jedi v naročilu;
+  \item \textbf{noga} vsebuje naslov, telefon, povezavo na Facebook,
+        delovni čas in povezavo \emph{Navodila za pot} na Google Zemljevide.
+\end{itemize}
+
+Z vsake strani lahko obiskovalec pride na katerokoli drugo. Poleg
+navigacije so strani povezane še z gumbi v vsebini:
+\begin{itemize}
+  \item \textbf{Domov}: gumb \emph{Odpri jedilni list} vodi na
+        \texttt{meni.html}, gumba \emph{Naroči na jedilnem listu} in
+        \emph{Celotna ponudba z žara} na ustrezni razdelek jedilnega lista,
+        gumba \emph{Rezerviraj mizo} pa na obrazec na \texttt{kontakt.html}.
+  \item \textbf{Jedilni list}: gumb \emph{Pošlji naročilo} vodi na obrazec
+        na \texttt{kontakt.html}, kjer je izbrana vrsta \emph{Naročilo} in
+        je seznam jedi že vpisan v polje za sporočilo.
+  \item \textbf{Kontakt}: po oddaji obrazca obiskovalec ostane na strani in
+        dobi potrditev.
+\end{itemize}
+
+Strani sledijo žičnemu modelu (slika~\ref{fig:wireframe}) po vsebini in
+povezavah, pri izdelavi pa smo nekaj spremenili. Jedilni
+list nima iskalnega polja, ker so jedi razdeljene v pet kategorij s
+kazalom. Kontaktna stran poleg rezervacije sprejme tudi naročilo in
+vprašanje.
+
+\begin{figure}[H]
+  \centering
+  \slika{../wireframe.png}{0.95}
+  \caption{Žični modeli strani Domov, Meni in Kontakt s povezavami med njimi.}
+  \label{fig:wireframe}
 \end{figure}
 
-\section{Obstoječa rešitev 2: Pizzeria Toscana Maribor (toscana-mb.si)}
+\subsection{Uporabljene tehnologije in orodja}
 
-\subsection*{Kratek opis}
-Pizzeria Toscana je samostojna pizzerija v središču Maribora, na Ruski
-ulici~4, ki ponuja italijansko hrano s poudarkom na picah \cite{toscanaKupi}.
-Turistični portal Visit Maribor jo uvršča med najboljše pizzerije v mestu
-\cite{visitmaribor}. Lokal ima lastno spletno stran, ki je namenjena
-predvsem predstavitvi lokala in posredovanju kontaktnih podatkov
-\cite{toscana}.
-
-\subsection*{Ključne funkcionalnosti}
 \begin{itemize}
-  \item predstavitev lokala in njegove ponudbe,
-  \item pregled jedilnika,
-  \item kontaktni podatki: naslov, telefonska številka in e-pošta,
-  \item objavljen delovni čas,
-  \item prikaz lokacije na zemljevidu,
-  \item rezervacija mize in naročilo za s seboj po telefonu \cite{toscanaKupi}.
+  \item \textbf{HTML} -- zgradba in vsebina strani,
+  \item \textbf{CSS} -- oblikovanje (barve, pisave, postavitev glave,
+        navigacije, vsebine in noge) v skupni datoteki
+        \texttt{css/style.css},
+  \item \textbf{JavaScript} -- naročilo, obrazec, prikaz, ali je lokal
+        odprt, in izbira pizze na začetni strani (\texttt{js/main.js});
+        naročilo se hrani v brskalniku (\texttt{localStorage}), zato ostane
+        tudi po prehodu na drugo stran,
+  \item \textbf{Google Fonts} -- pisavi Newsreader in Schibsted Grotesk,
+  \item \textbf{Unsplash} -- fotografije jedi (avtorji so navedeni v nogi
+        strani),
+  \item \textbf{Google Zemljevidi} -- vgrajen zemljevid na strani Kontakt,
+  \item \textbf{Git} (Git Bash oziroma Terminal) -- upravljanje različic;
+        vsak član je delal na svoji veji, spremembe smo nato združili v
+        vejo \texttt{main},
+  \item \textbf{GitHub} -- oddaljeni repozitorij skupine,
+  \item \textbf{GitHub Actions} in \textbf{GitHub Pages} -- samodejna
+        objava in gostovanje strani,
+  \item \textbf{LaTeX} in \textbf{Overleaf} -- priprava in prevajanje te
+        dokumentacije v PDF,
+  \item \textbf{Visual Studio Code} -- urejevalnik za HTML, CSS in
+        JavaScript.
 \end{itemize}
 
-\subsection*{Prednosti}
-\begin{itemize}
-  \item lokal ima lastno spletno stran in s tem lastno predstavitev,
-        ki je ne deli z drugimi restavracijami,
-  \item uporabnik hitro najde osnovne informacije: kje je lokal, kdaj je
-        odprt in kako ga kontaktira,
-  \item stran gradi prepoznavnost lokala, ki ima dober sloves tudi na
-        turističnih portalih \cite{visitmaribor},
-  \item ni provizij platform za dostavo, saj stranka komunicira neposredno
-        z lokalom.
-\end{itemize}
+\subsection{Samodejna objava z GitHub Actions}
 
-\subsection*{Slabosti}
-\begin{itemize}
-  \item ni spletnega naročanja ali košarice, naročilo je mogoče le po
-        telefonu \cite{toscanaKupi},
-  \item rezervacija mize ni mogoča prek spleta, temveč samo s klicem
-        \cite{toscanaKupi},
-  \item stran je namenjena predvsem informiranju, zato uporabnik po ogledu
-        jedilnika ne more takoj ukrepati,
-  \item pri klicu v času največje gneče lahko stranka čaka ali ne
-        dobi odgovora.
-\end{itemize}
+V mapi \texttt{.github/workflows} je datoteka \texttt{pages.yml} z akcijo
+\emph{Objava na GitHub Pages}. Akcija se zažene ob pushu na vejo
+\texttt{main}, kadar se spremeni katera od datotek HTML ali CSS ali
+datoteka \texttt{pages.yml}. Ročno jo lahko zaženemo tudi v zavihku
+\emph{Actions} (\texttt{workflow\_dispatch}).
 
-\begin{figure}[h]
+Akcija ima en korak \texttt{deploy}, ki teče na strežniku
+\texttt{ubuntu-latest}:
+\begin{enumerate}
+  \item \texttt{actions/checkout} prenese vsebino repozitorija,
+  \item \texttt{actions/configure-pages} pripravi nastavitve za GitHub Pages,
+  \item \texttt{actions/upload-pages-artifact} zapakira vsebino
+        repozitorija (\texttt{path: .}) v paket za objavo,
+  \item \texttt{actions/deploy-pages} paket objavi na GitHub Pages.
+\end{enumerate}
+
+Nastavitev \texttt{concurrency} poskrbi, da se ob dveh hitro zaporednih
+pushih prejšnja objava prekliče in obvelja zadnja. Potek objave je viden v
+zavihku \emph{Actions} (slika~\ref{fig:actions}).
+
+\begin{figure}[H]
   \centering
-  \slika{resitev2.png}{0.95}
-  \caption{Domača stran Pizzerie Toscana Maribor \cite{toscana}.}
-  \label{fig:resitev2}
+  \slika{actions.png}{0.95}
+  \caption{Uspešno izvedena akcija \emph{Objava na GitHub Pages}.}
+  \label{fig:actions}
 \end{figure}
 
-\section{Obstoječa rešitev 3: ehrana.si}
+\subsection{Prenos projekta in odpiranje strani}
 
-\subsection*{Kratek opis}
-ehrana.si je slovenska spletna platforma in mobilna aplikacija za naročanje
-dostave hrane na dom. Uporabnik izbere restavracijo, sestavi naročilo in ga
-prejme na izbrani naslov \cite{ehrana}. Storitev je bila leta 2024 ponovno
-zagnana pod novim lastnikom, ki želi pokriti tudi manjše kraje in podeželje
-ter podpirati lokalne gostince \cite{ehrana24ur}. Deluje v spletnem
-brskalniku ter na napravah Android in iOS \cite{ehranaApp}.
+Za prenos potrebujemo nameščen Git. V Git Bashu ali Terminalu izvedemo:
 
-\subsection*{Ključne funkcionalnosti}
-\begin{itemize}
-  \item vnos naslova dostave in prikaz restavracij, ki dostavljajo na ta naslov,
-  \item brskanje po restavracijah glede na kraj ali vrsto kuhinje (pice, burgerji, azijska, veganska \dots),
-  \item košarica in oddaja naročila,
-  \item plačilo z gotovino, s kartico ali prek spleta,
-  \item uporabniški račun s shranjenimi naslovi, priljubljenimi naročili in zgodovino naročil,
-  \item prijava z e-pošto, Facebookom ali Googlom,
-  \item stran s popusti in akcijami ter naročanje na študentske bone,
-  \item obvestilo o predvidenem času dostave,
-  \item komentarji in ocene uporabnikov.
-\end{itemize}
+\begin{verbatim}
+git clone https://github.com/nejchribernik/Pizzerija-Bumerang.git
+cd Pizzerija-Bumerang
+\end{verbatim}
 
-\subsection*{Prednosti}
-\begin{itemize}
-  \item slovenska storitev v slovenskem jeziku z veliko izbiro restavracij po vsej državi,
-  \item več načinov plačila, tudi gotovina ob dostavi,
-  \item pregleden postopek v treh korakih: izberi restavracijo, izberi jed, spremljaj dostavo,
-  \item shranjevanje priljubljenih naročil omogoča hitro ponovno naročanje.
-\end{itemize}
+Stran odpremo tako, da datoteko \texttt{index.html} odpremo v spletnem
+brskalniku (dvoklik ali povlečemo v okno brskalnika). Do ostalih strani
+pridemo prek navigacije. Strežnik ni potreben, ker je stran statična. Za
+prikaz fotografij, pisav in zemljevida potrebujemo internetno povezavo, ker
+se nalagajo s spleta.
 
-\subsection*{Slabosti}
-\begin{itemize}
-  \item gre za splošno platformo, zato posamezna restavracija nima lastne
-        predstavitve (zgodbe, fotografij lokala, posebnosti),
-  \item ni možnosti rezervacije mize,
-  \item spletna stran ne omenja prevzema v lokalu,
-  \item ponudba je odvisna od tega, ali restavracija dostavlja na uporabnikov
-        naslov, kar je v manjših krajih lahko omejeno.
-\end{itemize}
+Dokumentacijo smo pripravili in prevedli v PDF v spletnem urejevalniku
+Overleaf. Za ponovno prevajanje v Overleaf naložimo datoteki
+\texttt{main.tex} in \texttt{wireframe.png} ter mapo \texttt{slike/} in
+kliknemo \emph{Recompile}. Lokalno, z nameščenim LaTeX-om, lahko PDF
+naredimo z ukazom \texttt{pdflatex main.tex}, ki ga zaženemo dvakrat, da se
+pravilno ustvari kazalo.
 
-\begin{figure}[h]
+%=====================================================================
+\section{Navodila za uporabo}
+
+Obiskovalec se po strani premika z navigacijo v glavi, ki je na vseh
+straneh enaka. S klikom na \emph{Domov}, \emph{Jedilni list},
+\emph{Kontakt} ali \emph{Rezerviraj} odpre izbrano stran, na začetno stran
+pa se vrne tudi s klikom na ime \emph{Bumerang}. Zgornja vrstica sproti pove, ali je lokal odprt.
+
+\subsection{Domov}
+
+Na začetni strani (slika~\ref{fig:domov}) obiskovalec najprej vidi
+predstavitev pizzerije, telefonsko številko in gumba \emph{Odpri jedilni
+list} ter \emph{Rezerviraj mizo}. Niže je seznam vseh petnajstih pizz: ko
+obiskovalec klikne ime pizze ali se z miško postavi nanj, se izpišejo njene
+sestavine, alergeni in cene za malo, srednjo in veliko velikost. Sledijo
+jedi z žara s cenami ter naslov in tabela delovnega časa, v kateri je
+označen današnji dan.
+
+\begin{figure}[H]
   \centering
-  \slika{ehrana.png}{0.95}
-  \caption{Domača stran spletne platforme ehrana.si \cite{ehrana}.}
-  \label{fig:ehrana}
+  \slika{domov.png}{0.95}
+  \caption{Stran Domov (\texttt{index.html}).}
+  \label{fig:domov}
 \end{figure}
 
-\section{Zaključek}
+\subsection{Jedilni list}
 
-Pregled je pokazal, da vse tri rešitve dobro podpirajo spletno naročanje
-hrane ali predstavitev lokala, vendar nobena ne pokrije vsega, kar potrebuje
-manjša lokalna pizzerija. Spletna stran Papa John's ima pregledno naročanje
-ter izbiro med dostavo in prevzemom, a je namenjena veliki verigi in jo
-prekrivajo oglasi. Pizzeria Toscana ima kot samostojen lokal lastno spletno
-stran, vendar ta služi predvsem informiranju, saj sta naročilo in
-rezervacija mize mogoča le po telefonu. Platforma ehrana.si ponuja veliko
-izbiro in več načinov plačila, vendar restavracija na njej nima lastne
-predstavitve in ne omogoča rezervacije mize.
+Na strani Jedilni list (slika~\ref{fig:meni}) so jedi razdeljene v pet
+kategorij: pizze, špageti, jedi z žara, ocvrto in solate ter dodatki.
+S kazalom na levi obiskovalec skoči na izbrano kategorijo. Na dnu je
+seznam alergenov.
 
-Na naši spletni strani za Pizzerijo Bumerang bomo zato združili dobre lastnosti
-pregledanih rešitev: lastno predstavitev lokala, pregleden jedilnik s
-košarico, enostavno oddajo naročila ter obrazec za rezervacijo mize in
-kontakt. Izogibali se bomo velikim oglasnim pasovom, ki zakrijejo vsebino,
-jedilnik pa bo dostopen neposredno iz navigacije.
+Naročilo obiskovalec sestavi tako, da klikne ceno jedi. Pri pizzah izbere
+velikost s klikom na ustrezno ceno. Jed se doda v okvir \emph{Tvoje
+naročilo}, kjer lahko z gumboma $+$ in $-$ spreminja količino, sproti pa se
+izpisuje skupna cena. Število jedi se prikaže tudi ob povezavi \emph{Jedilni
+list} v glavi. Z gumbom \emph{Pošlji naročilo} obiskovalec nadaljuje na
+obrazec na strani Kontakt.
 
-\begin{thebibliography}{9}
-\bibitem{papajohns} Papa John's Deutschland. Dostopno na:
-  \url{https://www.papajohns.de} (dostopano 22.~11.~2026).
-\bibitem{toscana} Pizzeria Toscana Maribor. Dostopno na:
-  \url{https://www.toscana-mb.si} (dostopano 22.~11.~2026).
-\bibitem{toscanaKupi} Kupi.com: Pizzeria Toscana, Maribor. Dostopno na:
-  \url{https://kupi.com/en-ae/explore/slovenia/maribor/pizzeria-toscana}
-  (dostopano 22.~11.~2026).
-\bibitem{visitmaribor} Visit Maribor: Best pizza is home in Maribor. Dostopno na:
-  \url{https://www.visitmaribor.si/en/what-to-do/wine-and-culinary/restaurants/in-the-company-of-the-best/top-good-pizza/}
-  (dostopano 22.~11.~2026).
-\bibitem{ehrana} ehrana.si -- Dostava hrane na dom. Dostopno na:
-  \url{https://www.ehrana.si/} (dostopano 22.~11.~2026).
-\bibitem{ehranaApp} ehrana -- Dostava Hrane, App Store. Dostopno na:
-  \url{https://apps.apple.com/app/id6504228246} (dostopano 22.~11.~2026).
-\bibitem{ehrana24ur} 24ur.com: Ehrana je nazaj, pokriti želijo tudi
-  podeželje, 19.~7.~2024. Dostopno na:
-  \url{https://www.24ur.com/novice/gospodarstvo/ehrana-je-nazaj-pokriti-zelijo-tudi-podezelje.html}
-  (dostopano 22.~11.~2026).
-\end{thebibliography}
+\begin{figure}[H]
+  \centering
+  \slika{meni.png}{0.95}
+  \caption{Stran Jedilni list (\texttt{meni.html}) z jedmi v naročilu.}
+  \label{fig:meni}
+\end{figure}
+
+\subsection{Kontakt}
+
+Na strani Kontakt (slika~\ref{fig:kontakt}) so telefonska številka, naslov
+s povezavo \emph{Navodila za pot}, delovni čas in zemljevid. Obrazec ima
+tri vrste sporočila, med katerimi obiskovalec izbere zgoraj:
+\begin{itemize}
+  \item \textbf{Rezervacija} -- datum, ura, število oseb in opomba,
+  \item \textbf{Naročilo} -- način (prevzem ali dostava) in naročilo z
+        naslovom; če je obiskovalec prišel z jedilnega lista, je seznam
+        jedi s skupno ceno že vpisan,
+  \item \textbf{Vprašanje} -- samo besedilo vprašanja.
+\end{itemize}
+
+Ime in priimek ter telefon sta obvezna. Če katero od njiju manjka, stran
+izpiše opozorilo. Po kliku na \emph{Pošlji} se izpiše potrditev, obrazec pa
+se izprazni. Stran nima strežnika, zato se podatki dejansko ne pošljejo
+nikamor; potrditev samo prikaže, kako bi oddaja delovala.
+
+\begin{figure}[H]
+  \centering
+  \slika{kontakt.png}{0.95}
+  \caption{Stran Kontakt (\texttt{kontakt.html}).}
+  \label{fig:kontakt}
+\end{figure}
 
 \end{document}
