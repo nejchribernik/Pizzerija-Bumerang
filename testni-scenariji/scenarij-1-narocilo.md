@@ -20,4 +20,4 @@ Preveriti, da klik na ceno jedi doda jed v naročilo in da se skupni znesek prav
 7. Klikni gumb "Pošlji naročilo".
 
 ## Pričakovani rezultat
-Po koraku 4 je v naročilu Klasik (mala), skupaj 8,00 €. Po koraku 6 sta v naročilu obe jedi, skupaj 16,50 €. Gumb "Pošlji naročilo" je v koraku 7 aktiven. (Tukaj dopiši, kaj se zgodi po kliku.)
+Po koraku 4 je v naročilu Klasik (mala), skupaj 8,00 €. Po koraku 6 sta v naročilu obe jedi, skupaj 16,50 €. Gumb "Pošlji naročilo" je v koraku 7 aktiven. Po kliku se odpre stran Kontakt (kontakt.html#obrazec) z izbranim zavihkom "Naročilo". V polju "Naročilo in naslov za dostavo" sta vpisana "1 × Klasik, mala" in "1 × Margerita, srednja" ter "Skupaj: 16,50 €".
